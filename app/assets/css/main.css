@@ -1,0 +1,16 @@
+@import "tailwindcss";
+@import "@nuxt/ui";
+
+@import "tailwindcss";
+
+@theme {
+    --font-sans: "Plus Jakarta Sans", sans-serif;
+    --font-serif: "Lora", serif;
+    --font-mono: "JetBrains Mono", monospace;
+
+    --color-navy-900: #0B193C;
+    --color-navy-800: #132757;
+    --color-brand-blue: #25549A;
+    --color-brand-light: #EFF4FA;
+    --color-brand-border: #D9E4F2;
+}
