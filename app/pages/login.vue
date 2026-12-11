@@ -30,10 +30,10 @@
     const fillDemo = (selectedRole: 'umkm' | 'owner') => {
         role.value = selectedRole
         if (selectedRole === 'umkm') {
-            email.value = 'sari@dapurnusantara.id'
-            password.value = 'umkm2026'
+            email.value = 'cyan@dapurpkm.id'
+            password.value = 'pkm2026'
         } else {
-            email.value = 'admin@jatimexpo.id'
+            email.value = 'adminfiara@jatimexpo.id'
             password.value = 'owner2026'
         }
     }
