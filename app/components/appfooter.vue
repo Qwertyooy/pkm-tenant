@@ -5,10 +5,10 @@
             class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
             <div>
                 <h3 class="font-serif font-bold text-lg tracking-wide">
-                    SMART TENANT - PKM-KC 2026
+                    ASCENT (Akses Smart Commercial Environment Niaga Tenant) - PKM-KC 2026
                 </h3>
                 <p class="text-sm text-slate-300 mt-1">
-                    © 2026 Smart Tenant PKM-KC. Hak Cipta Dilindungi.
+                    © 2026 ASCENT PKM-KC. Hak Cipta Dilindungi.
                 </p>
             </div>
 
