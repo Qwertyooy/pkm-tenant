@@ -10,7 +10,7 @@ export default defineEventHandler(async (event) => {
       role: 'umkm',
       email: 'cyan@dapurpkm.id',
       password: 'pkm2026',
-      name: 'cyan perbankan',
+      name: 'Syiantika Ibadurrohmah',
       businessName: 'Dapur Nusantara UMKM',
       nib: '1209260048192',
       phone: '0812-3456-7890',
