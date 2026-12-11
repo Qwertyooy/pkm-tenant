@@ -42,7 +42,7 @@
                         </svg>
                     </div>
                     <span class="font-serif font-bold text-xl tracking-tight text-[#0B193C]">
-                        SMART TENANT
+                        ASCEND
                     </span>
                 </NuxtLink>
 
