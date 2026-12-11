@@ -1,5 +1,6 @@
 <!-- components/AppHeader.vue -->
 <script setup lang="ts">
+    const route = useRoute()
     const { user, isLoggedIn } = useAuth()
 
     // Ambil nama depan user agar ringkas di navbar
@@ -12,6 +13,24 @@
     const dashboardRoute = computed(() => {
         return user.value?.role === 'owner' ? '/admin' : '/dashboard'
     })
+
+    // Fungsi mengecek apakah tab menu sedang aktif
+    const isActiveTab = (path: string, hash = '') => {
+        if (hash) {
+            return route.path === '/' && route.hash === hash
+        }
+        if (path === '/') {
+            return route.path === '/' && !route.hash
+        }
+        return route.path.startsWith(path)
+    }
+
+    // Class dinamis untuk tab aktif vs tidak aktif
+    const navLinkClass = (active: boolean) => {
+        return active
+            ? 'text-[#0B193C] font-bold border-b-2 border-[#0B193C] pb-1 transition'
+            : 'text-slate-600 font-medium hover:text-[#0B193C] pb-1 border-b-2 border-transparent transition'
+    }
 </script>
 
 <template>
@@ -42,23 +61,34 @@
                         </svg>
                     </div>
                     <span class="font-serif font-bold text-xl tracking-tight text-[#0B193C]">
-                        ASCEND
+                        SMART TENANT
                     </span>
                 </NuxtLink>
 
                 <!-- Nav Links -->
-                <nav class="hidden lg:flex items-center gap-7 text-sm font-medium text-slate-600">
-                    <NuxtLink to="/" class="text-[#0B193C] font-bold border-b-2 border-[#0B193C] pb-1">
+                <nav class="hidden lg:flex items-center gap-7 text-sm">
+                    <NuxtLink to="/" :class="navLinkClass(isActiveTab('/'))">
                         Beranda
                     </NuxtLink>
-                    <NuxtLink to="/denah" class="hover:text-[#0B193C] transition">
+
+                    <NuxtLink to="/denah" :class="navLinkClass(isActiveTab('/denah'))">
                         Denah Arena
                     </NuxtLink>
-                    <a href="/#kategori" class="hover:text-[#0B193C] transition">Kategori Ruang</a>
-                    <a href="/#bandingkan" class="hover:text-[#0B193C] transition">Bandingkan Atribut</a>
-                    <a href="/#kalkulator" class="hover:text-[#0B193C] transition">Kalkulator Biaya</a>
+
+                    <NuxtLink to="/#kategori" :class="navLinkClass(isActiveTab('/', '#kategori'))">
+                        Kategori Ruang
+                    </NuxtLink>
+
+                    <NuxtLink to="/#bandingkan" :class="navLinkClass(isActiveTab('/', '#bandingkan'))">
+                        Bandingkan Atribut
+                    </NuxtLink>
+
+                    <NuxtLink to="/#kalkulator" :class="navLinkClass(isActiveTab('/', '#kalkulator'))">
+                        Kalkulator Biaya
+                    </NuxtLink>
+
                     <NuxtLink :to="isLoggedIn ? dashboardRoute : '/login'"
-                        class="text-[#25549A] font-semibold hover:underline">
+                        :class="navLinkClass(isActiveTab('/dashboard') || isActiveTab('/admin') || isActiveTab('/login'))">
                         {{ user?.role === 'owner' ? 'Panel Admin' : 'Dashboard UMKM' }}
                     </NuxtLink>
                 </nav>
